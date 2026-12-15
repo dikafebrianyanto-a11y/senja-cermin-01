@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senja Cermin — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark">◐</span>
+      <div>
+        <h1>Senja Cermin</h1>
+        <p>Spot the difference · kampanye 8 adegan</p>
+      </div>
+    </div>
+    <div id="campaign-strip" aria-label="Progres kampanye"></div>
+    <div id="wallet">
+      <span class="pill" id="coin-pill" title="Koin untuk petunjuk dan upgrade">◉ <b id="coins">0</b></span>
+      <span class="pill" id="star-pill" title="Total bintang kampanye">★ <b id="stars">0</b>/24</span>
+      <span class="pill" id="score-pill" title="Skor kampanye">Skor <b id="score">0</b></span>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="play-area">
+      <div id="scene-head">
+        <div>
+          <h2 id="scene-name">Pasar Senja</h2>
+          <p id="scene-blurb"></p>
+        </div>
+        <div id="remain-box">
+          <span id="remain-count">6</span>
+          <small>perbedaan<br>tersisa</small>
+        </div>
+      </div>
+      <div id="twins">
+        <figure class="twin">
+          <canvas id="canvas-left" width="520" height="360"></canvas>
+          <figcaption>Gambar asli</figcaption>
+        </figure>
+        <figure class="twin">
+          <canvas id="canvas-right" width="520" height="360"></canvas>
+          <figcaption>Gambar cermin — klik yang berubah</figcaption>
+        </figure>
+      </div>
+      <div id="found-tray" aria-label="Perbedaan yang sudah ditemukan"></div>
+    </section>
+
+    <aside id="rail">
+      <div class="card" id="timer-card">
+        <div class="card-row"><span>Waktu</span><b id="timer">2:30</b></div>
+        <div id="timer-bar"><div id="timer-fill"></div></div>
+        <div class="card-row small"><span>Kombo</span><b id="combo">×1</b></div>
+        <div class="card-row small"><span>Salah klik</span><b id="mistakes">0</b></div>
+        <div class="card-row small"><span>Perisai</span><b id="shield">0</b></div>
+      </div>
+
+      <div class="card" id="actions-card">
+        <button id="hint-btn" class="action">Petunjuk <span>15 ◉</span></button>
+        <button id="zoom-btn" class="action">Kaca pembesar <span id="zoom-state">mati</span></button>
+        <button id="restart-btn" class="action ghost">Ulangi adegan</button>
+        <button id="map-btn" class="action ghost">Peta perjalanan</button>
+      </div>
+
+      <div class="card" id="shop-card">
+        <h3>Toko perjalanan</h3>
+        <div id="shop-list"></div>
+      </div>
+
+      <div class="card" id="log-card">
+        <h3>Catatan perjalanan</h3>
+        <ul id="log"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="helpbar">
+    <span><b>Klik</b> salah satu gambar untuk menandai perbedaan</span>
+    <span><b>Panah</b> gerakkan bidikan · <b>Enter</b> tandai</span>
+    <span><b>H</b> petunjuk · <b>Z</b> kaca pembesar · <b>M</b> peta · <b>1–8</b> pilih adegan</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-panel"></div>
+  </div>
+  <div id="toast" hidden></div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
